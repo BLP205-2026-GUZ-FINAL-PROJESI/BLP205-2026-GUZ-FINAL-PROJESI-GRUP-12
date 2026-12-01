@@ -1,7 +1,16 @@
+// ============================================================================
+// Dosya: modul3.cpp
+// Modul 3: Siralama ve Arama Algoritmalari (Bubble, Insertion, Quick, Binary)
+// ============================================================================
+
 #include "modul3.h"
 #include <iomanip>
 #include <iostream>
 #include <limits>
+
+// ============================================================================
+// Ic Yardimci Fonksiyonlar (Girdi Kontrolu ve Quick Sort Bolumleme)
+// ============================================================================
 
 namespace {
 
@@ -55,6 +64,10 @@ void quickSortYinelemeli(Kitap* dizi, int sol, int sag, QuickSonuc& sonuc) {
 }
 
 } // namespace
+
+// ============================================================================
+// Bagli Liste - Dizi Donusum ve Yazdirma Islemleri
+// ============================================================================
 
 Kitap* modul3KatalogDiziyeAktar(const KitapKatalog& katalog, int& boyut) {
     boyut = 0;
@@ -110,6 +123,10 @@ void modul3DiziYazdir(const Kitap* dizi, int boyut, const std::string& baslik) {
                   << std::right << std::setw(8) << dizi[i].sayfaSayisi << "\n";
     }
 }
+
+// ============================================================================
+// Siralama Algoritmalari (Bubble Sort, Insertion Sort, Quick Sort)
+// ============================================================================
 
 BubbleSonuc modul3BubbleSortSayfa(Kitap* dizi, int boyut) {
     BubbleSonuc sonuc{0, 0};
@@ -168,6 +185,10 @@ QuickSonuc modul3QuickSortId(Kitap* dizi, int boyut) {
     return sonuc;
 }
 
+// ============================================================================
+// Ikili Arama (Binary Search - ID Uzerinden)
+// ============================================================================
+
 BinaryAramaSonuc modul3BinarySearchId(const Kitap* siraliDizi, int boyut, int arananId) {
     BinaryAramaSonuc sonuc{false, -1, 0, Kitap{0, "", "", 0}};
     if (siraliDizi == nullptr || boyut <= 0) {
@@ -195,6 +216,10 @@ BinaryAramaSonuc modul3BinarySearchId(const Kitap* siraliDizi, int boyut, int ar
 
     return sonuc;
 }
+
+// ============================================================================
+// Ornek Veri Yukleme ve Dinamik Bellek Temizligi
+// ============================================================================
 
 void modul3OrnekKatalogYukle(KitapKatalog& katalog) {
     modul3KatalogTemizle(katalog);
@@ -229,6 +254,10 @@ void modul3KatalogTemizle(KitapKatalog& katalog) {
     katalog.head = nullptr;
     katalog.tail = nullptr;
 }
+
+// ============================================================================
+// Modul 3 Konsol Menusu ve Bagimsiz Calistirma Girisi
+// ============================================================================
 
 void modul3Menu(const KitapKatalog* disKatalog) {
     KitapKatalog yedekKatalog{nullptr, nullptr};
