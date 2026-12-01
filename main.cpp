@@ -1,3 +1,7 @@
+// ============================================================================
+// ANA ENTEGRASYON MAKROSU VE MODUL BASLIK DOSYALARI
+// Tum modullerin tek main() altinda birlesmesini saglar ve arayuzleri yukler.
+// ============================================================================
 #define ANA_PROJE_ENTEGRE
 
 #include "modul1.h"
@@ -8,8 +12,13 @@
 #include <iostream>
 #include <limits>
 
+// ============================================================================
+// MAIN DOSYASINA OZEL YARDIMCI FONKSIYONLAR VE ALT MENU
+// Diger modullerle isim cakismasini onlemek icin adsiz namespace icindedir.
+// ============================================================================
 namespace {
 
+// Ana menu icin sayi tabanli ve hatali giris korumali secim alir
 int anaSecimAl() {
     int secim;
     while (true) {
@@ -27,6 +36,7 @@ int anaSecimAl() {
     }
 }
 
+// Modul 1'deki bagli liste verilerini Modul 3'un siralama/arama kataloguna aktarir
 void modul3ListesineAktar(KitapNode* basdugum, KitapKatalog& hedefKatalog) {
     modul3KatalogTemizle(hedefKatalog);
 
@@ -45,6 +55,7 @@ void modul3ListesineAktar(KitapNode* basdugum, KitapKatalog& hedefKatalog) {
     }
 }
 
+// Modul 1 (Bagli Listeler ve Dosya Islemleri) alt menusunu yonetir
 void entegreModul1Menu(KitapNode*& kitapBas, DuyuruNode*& duyuruBas, int& duyuruSayac) {
     const std::string dosyaAdi = "katalog.txt";
     int altSecim;
@@ -133,20 +144,27 @@ void entegreModul1Menu(KitapNode*& kitapBas, DuyuruNode*& duyuruBas, int& duyuru
 
 } // namespace
 
+// ============================================================================
+// ANA PROGRAM GIRISI, MENU YONLENDIRME VE BELLEK TEMIZLIGI
+// ============================================================================
 int main() {
+    // Modul 1 veri yapilari ve baslangic duyurusu
     KitapNode* kitapBas = nullptr;
     DuyuruNode* duyuruBas = nullptr;
     int duyuruSayac = 1;
     duyuruBas = duyuruEkleDairesel(duyuruBas, duyuruSayac, "Yeni donem kitap katalogu acildi.");
 
+    // Modul 2 (Yigin ve Kuyruk) veri yapilarinin baslatilmasi ve ornek veriler
     YiginDugum* yiginTop = nullptr;
     Kuyruk kuyruk;
     yiginBaslat(yiginTop);
     kuyrukBaslat(kuyruk);
     modul2OrnekVeriYukle(yiginTop, kuyruk);
 
+    // Modul 3 icin paylasilan katalog yapisi
     KitapKatalog paylasilanKatalog{nullptr, nullptr};
 
+    // Ana menu dongusu
     int secim = -1;
     do {
         std::cout << "\n======================================================\n";
@@ -187,6 +205,7 @@ int main() {
         }
     } while (secim != 0);
 
+    // Program kapanirken dinamik bellek alanlarini serbest birakir
     modul3KatalogTemizle(paylasilanKatalog);
     modul2Temizle(yiginTop, kuyruk);
     duyuruListesiniTemizle(duyuruBas);
