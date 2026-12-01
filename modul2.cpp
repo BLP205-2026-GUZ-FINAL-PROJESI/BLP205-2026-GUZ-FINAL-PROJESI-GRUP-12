@@ -1,8 +1,17 @@
+// ============================================================================
+// BASLIK DOSYASI VE STANDART KUTUPHANELER
+// Modul 2'nin veri yapisi/fonksiyon bildirimleri ile giris-cikis/bicimlendirme
+// araclarini icerir.
+// ============================================================================
 #include "modul2.h"
 #include <iomanip>
 #include <iostream>
 #include <limits>
 
+// ============================================================================
+// MODUL 2'YE OZEL GIRIS DOGRULAMA YARDIMCILARI
+// Hatali veya bos kullanici girdilerini guvenli sekilde yakalar.
+// ============================================================================
 namespace {
 
 int sayiAl(const std::string& mesaj) {
@@ -33,6 +42,11 @@ std::string metinAl(const std::string& mesaj) {
 
 } // namespace
 
+// ============================================================================
+// YIGIN (STACK - LIFO) ISLEMLERI
+// Islem gecmisini "Son Giren Ilk Cikar" (LIFO) mantigiyla tek yonlu
+// bagli dugumler uzerinden yonetir.
+// ============================================================================
 void yiginBaslat(YiginDugum*& top) {
     top = nullptr;
 }
@@ -84,6 +98,11 @@ void yiginTemizle(YiginDugum*& top) {
     }
 }
 
+// ============================================================================
+// KUYRUK (QUEUE - FIFO) ISLEMLERI
+// Odunc kitap bekleyen ogrencileri "Ilk Giren Ilk Cikar" (FIFO) mantigiyla
+// front ve rear isaretcileri uzerinden siralar.
+// ============================================================================
 void kuyrukBaslat(Kuyruk& q) {
     q.front = nullptr;
     q.rear = nullptr;
@@ -147,6 +166,11 @@ void kuyrukTemizle(Kuyruk& q) {
     q.rear = nullptr;
 }
 
+// ============================================================================
+// ORNEK VERI YUKLEME, MODUL MENUSU VE BELLEK TEMIZLIGI
+// Test/sunum icin baslangic verilerini yukler, kullanici menusunu sunar ve
+// yigin ile kuyruk dugumlerini topluca serbest birakir.
+// ============================================================================
 void modul2OrnekVeriYukle(YiginDugum*& top, Kuyruk& q) {
     yiginPush(top, "Modul 2 yigin ve kuyruk yapisi baslatildi");
     yiginPush(top, "2401001 nolu ogrenci odunc sirasina alindi");
@@ -219,6 +243,10 @@ void modul2Temizle(YiginDugum*& top, Kuyruk& q) {
     kuyrukTemizle(q);
 }
 
+// ============================================================================
+// BAGIMSIZ MODUL GIRIS NOKTASI (ENTEGRASYON DISI DERLEME ICIN)
+// ANA_PROJE_ENTEGRE tanimli degilse modul2 tek basina main() ile calisir.
+// ============================================================================
 #ifndef ANA_PROJE_ENTEGRE
 int main() {
     YiginDugum* top = nullptr;
