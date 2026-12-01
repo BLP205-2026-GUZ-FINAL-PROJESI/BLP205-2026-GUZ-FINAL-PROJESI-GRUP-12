@@ -2,7 +2,9 @@
 // ANA ENTEGRASYON MAKROSU VE MODUL BASLIK DOSYALARI
 // Tum modullerin tek main() altinda birlesmesini saglar ve arayuzleri yukler.
 // ============================================================================
+#ifndef ANA_PROJE_ENTEGRE
 #define ANA_PROJE_ENTEGRE
+#endif
 
 #include "modul1.h"
 #include "modul2.h"
