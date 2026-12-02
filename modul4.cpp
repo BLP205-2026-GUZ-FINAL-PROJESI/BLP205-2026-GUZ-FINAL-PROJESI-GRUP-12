@@ -6,6 +6,7 @@
 
 namespace {
 
+/* Kampus grafindaki sabit birim (dugum) sayisi ve ana yapi. */
 const int BIRIM_SAYISI = 5;
 
 struct KampusGrafi {
@@ -13,11 +14,14 @@ struct KampusGrafi {
     int mesafe[BIRIM_SAYISI][BIRIM_SAYISI];
 };
 
+/* Iki kampüs birimi arasina cift yonlu cinsinden mesafe degerine sahip baglanti ekler. */
 void yolEkle(KampusGrafi& graf, int birim1, int birim2, int metre) {
     graf.mesafe[birim1][birim2] = metre;
     graf.mesafe[birim2][birim1] = metre;
 }
 
+/* Komsuluk matrisini satir ve sutun basliklariyla tablo halinde
+   ekrana basar; 0 degeri dogrudan yol olmadigini gosterir. */
 void matrisYazdir(const KampusGrafi& graf) {
     std::cout << "\n--- KOMSULUK MATRISI (metre) ---\n";
     std::cout << "0 dogrudan yol olmadigini gosterir.\n" << std::setw(18) << "";
@@ -34,6 +38,8 @@ void matrisYazdir(const KampusGrafi& graf) {
     }
 }
 
+/* Genislik Oncelikli Arama (BFS): Kuyruk mantigiyla baslangic
+   biriminden itibaren komsulari katman katman ziyaret eder. */
 void bfs(const KampusGrafi& graf, int baslangic) {
     bool ziyaret[BIRIM_SAYISI] = {};
     int kuyruk[BIRIM_SAYISI];
@@ -55,6 +61,8 @@ void bfs(const KampusGrafi& graf, int baslangic) {
     }
 }
 
+/* Derinlik Oncelikli Arama (DFS): Ozyinelemeli olarak bir dalda
+   olabildigince derine iner, komsu bitince geri doner. */
 void dfs(const KampusGrafi& graf, int birim, bool ziyaret[], int& sira) {
     ziyaret[birim] = true;
     std::cout << ++sira << ". " << graf.birimler[birim] << "\n";
@@ -65,6 +73,8 @@ void dfs(const KampusGrafi& graf, int birim, bool ziyaret[], int& sira) {
     }
 }
 
+/* Dijkstra En Kisa Yol Algoritmasi: Baslangictan hedefe toplam
+   mesafesi en kucuk olan rotayi hesaplar ve ekrana yazar. */
 void dijkstra(const KampusGrafi& graf, int baslangic, int hedef) {
     const int sonsuz = std::numeric_limits<int>::max();
     int uzaklik[BIRIM_SAYISI];
@@ -76,6 +86,8 @@ void dijkstra(const KampusGrafi& graf, int baslangic, int hedef) {
     }
     uzaklik[baslangic] = 0;
 
+    /* Her turda ziyaret edilmemis en yakin dugumu secip
+       komsularina giden alternatif mesafeleri gunceller. */
     for (int tur = 0; tur < BIRIM_SAYISI; tur++) {
         int enYakin = -1;
         int enKisa = sonsuz;
@@ -102,7 +114,9 @@ void dijkstra(const KampusGrafi& graf, int baslangic, int hedef) {
         std::cout << "[!] Bu iki birim arasinda yol yok.\n";
         return;
     }
-    // Hedeften geriye giderek rotayi bul, sonra bastan sona yazdir.
+
+    /* onceki dizisiyle hedeften baslangica geri gidip rotayi
+       olusturur ve bastan sona sirali sekilde yazdirir. */
     int rota[BIRIM_SAYISI];
     int adet = 0;
     for (int i = hedef; i != -1; i = onceki[i]) {
@@ -118,6 +132,8 @@ void dijkstra(const KampusGrafi& graf, int baslangic, int hedef) {
     std::cout << "\nToplam mesafe: " << uzaklik[hedef] << " metre\n";
 }
 
+/* Kullanicidan belirtilen [alt, ust] araliginda guvenli sayi
+   girisi alir; hatali veya aralik disi girdilerde uyarip tekrar sorar. */
 int secimAl(const std::string& mesaj, int alt, int ust) {
     int secim;
     while (true) {
@@ -138,6 +154,8 @@ int secimAl(const std::string& mesaj, int alt, int ust) {
     }
 }
 
+/* Kullanicinin bulundugu konumdan dogrudan bagli komsu yerleri
+   listeler ve secimine gore durak durak gezi saglar. */
 void adimAdimGez(const KampusGrafi& graf, int konum) {
     while (true) {
         std::cout << "\nBulundugunuz yer: " << graf.birimler[konum] << "\n";
@@ -163,9 +181,11 @@ void adimAdimGez(const KampusGrafi& graf, int konum) {
 
 } // namespace
 
+/* Modul 4 ana menusu: 5 birimlik kampus grafigini kurar ve
+   secime gore matris, BFS, DFS, Dijkstra veya geziyi calistirir. */
 void modul4Menu() {
     KampusGrafi graf = {{"Ana Kapi", "Kutuphane", "Fakulte", "Yemekhane", "Spor Salonu"}, {}};
-    // Ornek kampus yollari ve metre cinsinden uzunluklari.
+    /* Ornek kampus yollari ve metre cinsinden uzunluklari. */
     yolEkle(graf, 0, 1, 120);
     yolEkle(graf, 0, 2, 300);
     yolEkle(graf, 1, 2, 80);
@@ -173,6 +193,7 @@ void modul4Menu() {
     yolEkle(graf, 2, 4, 150);
     yolEkle(graf, 3, 4, 90);
 
+    /* Kullanici 0 girip cikana kadar ana modul menusunu dondurur. */
     while (true) {
         std::cout << "\n--- [MODUL 4: KAMPUS ROTALARI] ---\n";
         std::cout << "1. Hangi iki yer arasinda dogrudan yol var, kac metre?\n";
@@ -190,6 +211,7 @@ void modul4Menu() {
             continue;
         }
 
+        /* 2-5 arasi islemler icin kullanicidan baslangic birimini alir. */
         std::cout << "\nKampusteki yerler:\n";
         for (int i = 0; i < BIRIM_SAYISI; i++) {
             std::cout << i + 1 << ". " << graf.birimler[i] << "\n";
@@ -198,6 +220,8 @@ void modul4Menu() {
         if (baslangic == -1) {
             return;
         }
+
+        /* Secilen algoritmaya veya gezi moduna gore ilgili fonksiyonu cagirir. */
         switch (secim) {
         case 2:
             bfs(graf, baslangic - 1);
@@ -226,6 +250,7 @@ void modul4Menu() {
     }
 }
 
+/* Modul tek basina derlendiginde calisacak bagimsiz test giris noktasi. */
 #ifndef ANA_PROJE_ENTEGRE
 int main() {
     modul4Menu();
