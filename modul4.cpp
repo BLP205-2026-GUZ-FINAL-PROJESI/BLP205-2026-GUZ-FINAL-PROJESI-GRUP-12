@@ -14,7 +14,7 @@ struct KampusGrafi {
     int mesafe[BIRIM_SAYISI][BIRIM_SAYISI];
 };
 
-/* Iki kampüs birimi arasina cift yonlu cinsinden mesafe degerine sahip baglanti ekler. */
+/* Iki kampus birimi arasina cift yonlu cinsinden mesafe degerine sahip baglanti ekler. */
 void yolEkle(KampusGrafi& graf, int birim1, int birim2, int metre) {
     graf.mesafe[birim1][birim2] = metre;
     graf.mesafe[birim2][birim1] = metre;
